@@ -679,3 +679,8 @@ energię czynną tego miesiąca, do wysokości jej kosztu. Dystrybucja i opłaty
 pozostają do zapłaty. Tylko niewykorzystane środki przechodzą do następnego miesiąca.
 Późniejsza sprzedaż rozlicza też wcześniejsze dni tego samego miesiąca, ale nie
 poprzednie zamknięte miesiące. Skorygowano archiwum września i opisy dashboardu.
+
+### 2026-09-12 — Wykorzystanie depozytu na wykresie
+
+Wykres depozytu pokazuje dodatkową pomarańczową linię wykorzystania narastająco
+w bieżącym miesiącu. Sumuje dzienne odliczenia `used` z archiwum rozliczeń.
