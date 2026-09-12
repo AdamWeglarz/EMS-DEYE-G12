@@ -684,3 +684,7 @@ poprzednie zamknięte miesiące. Skorygowano archiwum września i opisy dashboar
 
 Wykres depozytu pokazuje dodatkową pomarańczową linię wykorzystania narastająco
 w bieżącym miesiącu. Sumuje dzienne odliczenia `used` z archiwum rozliczeń.
+
+### 2026-09-12 — Średnie ceny sprzedaży
+
+Dodano średnie ważone eksportem dla dnia, tygodnia od poniedziałku, miesiąca i całego archiwum od 1.09.2026. Wartość sprzedaży RCE scaled dzielona jest przez eksport z dostępną ceną, bez ponownego mnożnika. Brak eksportu daje brak ceny; brakujące ceny są raportowane i wyłączone z mianownika. Nowe zmienne `var.rachunki_cena_sprzedazy_{dzis,tydzien,miesiac,lifetime}` i zakładka Sprzedaż pokazują ceny dzienne, trend 7 dni, wolumen oraz średnie tygodniowe i miesięczne. Lifetime zachowuje pełne archiwum, wykresy mają ograniczony zakres.

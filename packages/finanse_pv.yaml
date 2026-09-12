@@ -306,6 +306,34 @@ var:
     initial_value: '0'
     restore: true
     icon: mdi:cash
+  rachunki_cena_sprzedazy_dzis:
+    unique_id: rachunki_cena_sprzedazy_dzis
+    friendly_name: 'Średnia cena sprzedaży: dzisiaj'
+    initial_value: unknown
+    restore: true
+    unit_of_measurement: zł/kWh
+    icon: mdi:cash-check
+  rachunki_cena_sprzedazy_tydzien:
+    unique_id: rachunki_cena_sprzedazy_tydzien
+    friendly_name: 'Średnia cena sprzedaży: tydzień'
+    initial_value: unknown
+    restore: true
+    unit_of_measurement: zł/kWh
+    icon: mdi:cash-check
+  rachunki_cena_sprzedazy_miesiac:
+    unique_id: rachunki_cena_sprzedazy_miesiac
+    friendly_name: 'Średnia cena sprzedaży: miesiąc'
+    initial_value: unknown
+    restore: true
+    unit_of_measurement: zł/kWh
+    icon: mdi:cash-check
+  rachunki_cena_sprzedazy_lifetime:
+    unique_id: rachunki_cena_sprzedazy_lifetime
+    friendly_name: 'Średnia cena sprzedaży: od początku historii'
+    initial_value: unknown
+    restore: true
+    unit_of_measurement: zł/kWh
+    icon: mdi:cash-check
   rachunki_archiwum:
     unique_id: rachunki_archiwum
     friendly_name: 'Rachunki: Archiwum rozliczeń'
