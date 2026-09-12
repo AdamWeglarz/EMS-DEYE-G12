@@ -649,3 +649,33 @@ Po uruchomieniu urządzenia wysyłane jest powiadomienie przez `script.ems_notif
 | Zadanie | Opis |
 |---|---|
 | _(brak otwartych zadań)_ | – |
+
+
+## 2026-09-11 — Rachunki dzienne, miesięczne i depozyt
+
+Dashboard **Rachunki i depozyt** (`/rachunki-energia/podsumowanie`) zawiera
+Podsumowanie, Historię i Ustawienia. Rozdziela brutto zakup energii, dystrybucję,
+cztery edytowalne opłaty stałe (łącznie 72,20 zł/miesiąc), depozyt wypracowany,
+dostępny oraz wykorzystany. Depozyt pokrywa tylko energię; miesięczny przychód
+RCE scaled nie jest ponownie mnożony przez 1,23 i pokrywa zakup energii w tym samym miesiącu; tylko pozostała nadwyżka przechodzi dalej.
+
+Lokalny worker `scripts/energy_billing/worker.py` odtwarza wrzesień 2026 od 1.09
+i aktualizuje wyniki co około minutę. Saldo początkowe 0 zł można zmienić przez
+formularz lub `var.rachunki_depozyt_poczatkowy`. Datowane taryfy, korekty salda
+i archiwum są trwale przechowywane w `.storage/energy_billing/billing.sqlite3`,
+niezależnie od 30-dniowej retencji Recorder. Opłaty stałe narastają proporcjonalnie
+do czasu; depozyt rozliczany FIFO, wygaśnięcia raportowane do uzgodnienia z fakturą.
+
+Rachunek jest estymacją z liczników falownika. Luki cen, resety i przybliżone
+interwały są oznaczane w dashboardzie. Dotychczasowy „koszt netto” pozostaje
+bilansem ekonomicznym EMS, nie kwotą faktury. Instalacja bez restartu HA.
+Instrukcja, model danych i ograniczenia: [scripts/energy_billing/README.md](scripts/energy_billing/README.md).
+
+
+### 2026-09-12 — Bieżące wykorzystanie depozytu
+
+Poprawiono estymację rachunku E.ON/Stoen: sprzedaż miesiąca pokrywa najpierw
+energię czynną tego miesiąca, do wysokości jej kosztu. Dystrybucja i opłaty stałe
+pozostają do zapłaty. Tylko niewykorzystane środki przechodzą do następnego miesiąca.
+Późniejsza sprzedaż rozlicza też wcześniejsze dni tego samego miesiąca, ale nie
+poprzednie zamknięte miesiące. Skorygowano archiwum września i opisy dashboardu.

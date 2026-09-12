@@ -20,6 +20,312 @@
 
 var:
 
+  # Rachunki i depozyt: trwały rejestr w scripts/energy_billing, RCE już scaled.
+  rachunki_oplata_mocowa:
+    unique_id: rachunki_oplata_mocowa
+    friendly_name: 'Rachunki: Opłata mocowa'
+    initial_value: 29.6
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN/miesiąc
+  rachunki_oplata_abonamentowa:
+    unique_id: rachunki_oplata_abonamentowa
+    friendly_name: 'Rachunki: Opłata abonamentowa'
+    initial_value: 3.5
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN/miesiąc
+  rachunki_oplata_sieciowa_stala:
+    unique_id: rachunki_oplata_sieciowa_stala
+    friendly_name: 'Rachunki: Opłata sieciowa stała'
+    initial_value: 22.8
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN/miesiąc
+  rachunki_oplata_handlowa:
+    unique_id: rachunki_oplata_handlowa
+    friendly_name: 'Rachunki: Opłata handlowa'
+    initial_value: 16.3
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN/miesiąc
+  rachunki_energy_low:
+    unique_id: rachunki_energy_low
+    friendly_name: 'Rachunki: Energia — tańsza strefa'
+    initial_value: 0.53
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN/kWh
+  rachunki_energy_high:
+    unique_id: rachunki_energy_high
+    friendly_name: 'Rachunki: Energia — droższa strefa'
+    initial_value: 0.66
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN/kWh
+  rachunki_distribution_low:
+    unique_id: rachunki_distribution_low
+    friendly_name: 'Rachunki: Dystrybucja — tańsza strefa'
+    initial_value: 0.12
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN/kWh
+  rachunki_distribution_high:
+    unique_id: rachunki_distribution_high
+    friendly_name: 'Rachunki: Dystrybucja — droższa strefa'
+    initial_value: 0.37
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN/kWh
+  rachunki_import_kwh_dzis:
+    unique_id: rachunki_import_kwh_dzis
+    friendly_name: 'Rachunki: Import dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: kWh
+  rachunki_export_kwh_dzis:
+    unique_id: rachunki_export_kwh_dzis
+    friendly_name: 'Rachunki: Eksport dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: kWh
+  rachunki_energy_dzis:
+    unique_id: rachunki_energy_dzis
+    friendly_name: 'Rachunki: Energia dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_distribution_dzis:
+    unique_id: rachunki_distribution_dzis
+    friendly_name: 'Rachunki: Dystrybucja dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_fixed_dzis:
+    unique_id: rachunki_fixed_dzis
+    friendly_name: 'Rachunki: Opłaty stałe dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_earned_dzis:
+    unique_id: rachunki_earned_dzis
+    friendly_name: 'Rachunki: Depozyt wypracowany dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_used_dzis:
+    unique_id: rachunki_used_dzis
+    friendly_name: 'Rachunki: Depozyt wykorzystany dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_payable_dzis:
+    unique_id: rachunki_payable_dzis
+    friendly_name: 'Rachunki: Do zapłaty dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_available_dzis:
+    unique_id: rachunki_available_dzis
+    friendly_name: 'Rachunki: Depozyt dostępny dzisiaj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_import_kwh_wczoraj:
+    unique_id: rachunki_import_kwh_wczoraj
+    friendly_name: 'Rachunki: Import wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: kWh
+  rachunki_export_kwh_wczoraj:
+    unique_id: rachunki_export_kwh_wczoraj
+    friendly_name: 'Rachunki: Eksport wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: kWh
+  rachunki_energy_wczoraj:
+    unique_id: rachunki_energy_wczoraj
+    friendly_name: 'Rachunki: Energia wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_distribution_wczoraj:
+    unique_id: rachunki_distribution_wczoraj
+    friendly_name: 'Rachunki: Dystrybucja wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_fixed_wczoraj:
+    unique_id: rachunki_fixed_wczoraj
+    friendly_name: 'Rachunki: Opłaty stałe wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_earned_wczoraj:
+    unique_id: rachunki_earned_wczoraj
+    friendly_name: 'Rachunki: Depozyt wypracowany wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_used_wczoraj:
+    unique_id: rachunki_used_wczoraj
+    friendly_name: 'Rachunki: Depozyt wykorzystany wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_payable_wczoraj:
+    unique_id: rachunki_payable_wczoraj
+    friendly_name: 'Rachunki: Do zapłaty wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_available_wczoraj:
+    unique_id: rachunki_available_wczoraj
+    friendly_name: 'Rachunki: Depozyt dostępny wczoraj'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_import_kwh_miesiac:
+    unique_id: rachunki_import_kwh_miesiac
+    friendly_name: 'Rachunki: Import miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: kWh
+  rachunki_export_kwh_miesiac:
+    unique_id: rachunki_export_kwh_miesiac
+    friendly_name: 'Rachunki: Eksport miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: kWh
+  rachunki_energy_miesiac:
+    unique_id: rachunki_energy_miesiac
+    friendly_name: 'Rachunki: Energia miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_distribution_miesiac:
+    unique_id: rachunki_distribution_miesiac
+    friendly_name: 'Rachunki: Dystrybucja miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_fixed_miesiac:
+    unique_id: rachunki_fixed_miesiac
+    friendly_name: 'Rachunki: Opłaty stałe miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_earned_miesiac:
+    unique_id: rachunki_earned_miesiac
+    friendly_name: 'Rachunki: Depozyt wypracowany miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_used_miesiac:
+    unique_id: rachunki_used_miesiac
+    friendly_name: 'Rachunki: Depozyt wykorzystany miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_payable_miesiac:
+    unique_id: rachunki_payable_miesiac
+    friendly_name: 'Rachunki: Do zapłaty miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_available_miesiac:
+    unique_id: rachunki_available_miesiac
+    friendly_name: 'Rachunki: Depozyt dostępny miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_depozyt_poczatkowy:
+    unique_id: rachunki_depozyt_poczatkowy
+    friendly_name: 'Rachunki: Saldo początkowe na 1.09.2026'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_depozyt_dostepny:
+    unique_id: rachunki_depozyt_dostepny
+    friendly_name: 'Rachunki: Depozyt dostępny'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_oplaty_stale_miesiecznie:
+    unique_id: rachunki_oplaty_stale_miesiecznie
+    friendly_name: 'Rachunki: Opłaty stałe — pełny miesiąc'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_pelne_stale_do_zaplaty:
+    unique_id: rachunki_pelne_stale_do_zaplaty
+    friendly_name: 'Rachunki: Do zapłaty z pełną opłatą miesięczną'
+    initial_value: 0
+    restore: true
+    icon: mdi:cash
+    unit_of_measurement: PLN
+  rachunki_zapis_taryfa:
+    unique_id: rachunki_zapis_taryfa
+    friendly_name: 'Rachunki: Żądanie zapisu taryfy'
+    initial_value: '0'
+    restore: true
+    icon: mdi:cash
+  rachunki_zapis_korekta:
+    unique_id: rachunki_zapis_korekta
+    friendly_name: 'Rachunki: Żądanie korekty depozytu'
+    initial_value: '0'
+    restore: true
+    icon: mdi:cash
+  rachunki_archiwum:
+    unique_id: rachunki_archiwum
+    friendly_name: 'Rachunki: Archiwum rozliczeń'
+    initial_value: Bieżący
+    restore: true
+    icon: mdi:cash
+  rachunki_status:
+    unique_id: rachunki_status
+    friendly_name: 'Rachunki: Stan rozliczeń'
+    initial_value: Oczekiwanie na pierwsze wyliczenie
+    restore: true
+    icon: mdi:cash
+  rachunki_ostatnia_aktualizacja:
+    unique_id: rachunki_ostatnia_aktualizacja
+    friendly_name: 'Rachunki: Ostatnie wyliczenie'
+    initial_value: '2000-01-01T00:00:00+00:00'
+    restore: true
+    icon: mdi:cash
+
+
   # ── Konfiguracja cen ────────────────────────────────────────────────────────
 
   g11_cena_kwh:
@@ -422,6 +728,13 @@ var:
 # ── Template sensors (live, bez var) ──────────────────────────────────────────
 
 template:
+  - sensor:
+    - name: Rachunki aktualnosc
+      unique_id: rachunki_aktualnosc
+      state: '{% set age = as_timestamp(now()) - as_timestamp(states(''var.rachunki_ostatnia_aktualizacja''),
+        0) %}{{ ''Dane nieaktualne'' if age > 300 else states(''var.rachunki_status'')
+        }}'
+      icon: mdi:information-outline
   - sensor:
       - name: "Finanse: oszczędność vs G12 dziś"
         unique_id: "finanse_oszczednosc_vs_g12_dzis"
@@ -1197,3 +1510,133 @@ automation:
         data:
           entity_id: var.finanse_cykl_import_dzien_drogi_pln
           value: 0
+
+# Formularze i wybór archiwum rachunków. Wartości edytowane są zapisywane przyciskiem.
+input_number:
+  rachunki_ustaw_capacity:
+    name: Opłata mocowa (brutto)
+    min: 0
+    max: 1000
+    step: 0.01
+    mode: box
+    unit_of_measurement: PLN/miesiąc
+  rachunki_ustaw_subscription:
+    name: Opłata abonamentowa (brutto)
+    min: 0
+    max: 1000
+    step: 0.01
+    mode: box
+    unit_of_measurement: PLN/miesiąc
+  rachunki_ustaw_network:
+    name: Opłata sieciowa stała (brutto)
+    min: 0
+    max: 1000
+    step: 0.01
+    mode: box
+    unit_of_measurement: PLN/miesiąc
+  rachunki_ustaw_commercial:
+    name: Opłata handlowa (brutto)
+    min: 0
+    max: 1000
+    step: 0.01
+    mode: box
+    unit_of_measurement: PLN/miesiąc
+  rachunki_ustaw_energy_low:
+    name: Energia — tańsza strefa (brutto)
+    min: 0
+    max: 20
+    step: 0.0001
+    mode: box
+    unit_of_measurement: PLN/kWh
+  rachunki_ustaw_energy_high:
+    name: Energia — droższa strefa (brutto)
+    min: 0
+    max: 20
+    step: 0.0001
+    mode: box
+    unit_of_measurement: PLN/kWh
+  rachunki_ustaw_distribution_low:
+    name: Dystrybucja — tańsza strefa (brutto)
+    min: 0
+    max: 20
+    step: 0.0001
+    mode: box
+    unit_of_measurement: PLN/kWh
+  rachunki_ustaw_distribution_high:
+    name: Dystrybucja — droższa strefa (brutto)
+    min: 0
+    max: 20
+    step: 0.0001
+    mode: box
+    unit_of_measurement: PLN/kWh
+  rachunki_ustaw_poczatkowy:
+    name: Saldo na 1.09.2026
+    min: 0
+    max: 100000
+    step: 0.01
+    mode: box
+    unit_of_measurement: PLN
+  rachunki_ustaw_korekta:
+    name: Dostępne saldo po korekcie
+    min: 0
+    max: 100000
+    step: 0.01
+    mode: box
+    unit_of_measurement: PLN
+input_datetime:
+  rachunki_data_taryfa:
+    name: Stawki obowiązują od
+    has_date: true
+    has_time: false
+  rachunki_data_korekta:
+    name: Saldo na początek dnia
+    has_date: true
+    has_time: false
+input_select:
+  rachunki_miesiac:
+    name: Miesiąc rozliczenia
+    options:
+    - Bieżący
+    icon: mdi:calendar-month
+script:
+  rachunki_zapisz_taryfa:
+    alias: Zapisz stawki od wskazanej daty
+    icon: mdi:content-save
+    mode: single
+    sequence:
+    - action: var.set
+      data:
+        entity_id: var.rachunki_zapis_taryfa
+        value: '{{ now().isoformat() }}'
+        attributes:
+          effective: '{{ states(''input_datetime.rachunki_data_taryfa'') }}'
+          energy_low: '{{ states(''input_number.rachunki_ustaw_energy_low'') }}'
+          energy_high: '{{ states(''input_number.rachunki_ustaw_energy_high'') }}'
+          distribution_low: '{{ states(''input_number.rachunki_ustaw_distribution_low'')
+            }}'
+          distribution_high: '{{ states(''input_number.rachunki_ustaw_distribution_high'')
+            }}'
+          capacity: '{{ states(''input_number.rachunki_ustaw_capacity'') }}'
+          subscription: '{{ states(''input_number.rachunki_ustaw_subscription'') }}'
+          network: '{{ states(''input_number.rachunki_ustaw_network'') }}'
+          commercial: '{{ states(''input_number.rachunki_ustaw_commercial'') }}'
+  rachunki_zapisz_korekta:
+    alias: Zapisz korektę salda
+    icon: mdi:content-save
+    mode: single
+    sequence:
+    - action: var.set
+      data:
+        entity_id: var.rachunki_zapis_korekta
+        value: '{{ now().isoformat() }}'
+        attributes:
+          effective: '{{ states(''input_datetime.rachunki_data_korekta'') }}'
+          amount: '{{ states(''input_number.rachunki_ustaw_korekta'') }}'
+  rachunki_zapisz_poczatkowy:
+    alias: Zapisz saldo początkowe na 1.09.2026
+    icon: mdi:content-save
+    sequence:
+    - action: var.set
+      data:
+        entity_id: var.rachunki_depozyt_poczatkowy
+        value: '{{ states(''input_number.rachunki_ustaw_poczatkowy'') }}'
