@@ -642,6 +642,9 @@ Po uruchomieniu urządzenia wysyłane jest powiadomienie przez `script.ems_notif
 - Sprzątanie ma wyższy priorytet niż urlop we wszystkich obliczeniach zużycia
 - Poprawiono wzór `soc_stop_target` dla trybu partial w eksporcie wieczornym
 
+### 2026-09-28
+- **Rachunki i depozyt — wykrywanie braku encji po reloadzie** (`scripts/energy_billing/worker.py`): worker sprawdza kompletność deklaracji `var.rachunki_*` z `packages/finanse_pv.yaml` i loguje brak konfiguracji zamiast cicho utracić publikację danych.
+
 ---
 
 ## Backlog / TODO
