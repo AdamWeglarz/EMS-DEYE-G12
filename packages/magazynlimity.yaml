@@ -146,20 +146,20 @@ template:
         device_class: energy
         state_class: measurement
         state: >
-          {% set pv_dzis = states('sensor.solarman_microinverter_energy_today') | float(0) %}
+          {% set pv_dzis = 1.10 * (states('sensor.ems1_solaredge_produkcja_dzienna') | float(0)) %}
           {% set export_dzien = states('sensor.solarman_daily_energy_sold') | float(0) %}
           {% set export_rano_przen = states('sensor.export_rano_pokryty_przeniesieniem') | float(0) %}
-          {% set eksport_przypisany_pv = export_dzien - export_rano_przen %}
+          {% set eksport_przypisany_pv = [export_dzien - export_rano_przen, 0] | max %}
           {{ [pv_dzis - eksport_przypisany_pv, 0] | max | round(3) }}
         availability: >
           {{
-            states('sensor.solarman_microinverter_energy_today') not in ['unknown', 'unavailable', 'none']
+            states('sensor.ems1_solaredge_produkcja_dzienna') not in ['unknown', 'unavailable', 'none']
             and states('sensor.solarman_daily_energy_sold') not in ['unknown', 'unavailable', 'none']
             and states('sensor.export_rano_pokryty_przeniesieniem') not in ['unknown', 'unavailable', 'none']
           }}
         attributes:
           pv_dzis_kwh: >
-            {{ states('sensor.solarman_microinverter_energy_today') | float(0) | round(3) }}
+            {{ states('sensor.ems1_solaredge_produkcja_dzienna') | float(0) | round(3) }}
           eksport_dzien_kwh: >
             {{ states('sensor.solarman_daily_energy_sold') | float(0) | round(3) }}
           export_rano_pokryty_przeniesieniem_kwh: >
@@ -180,7 +180,7 @@ template:
           {% set pv_zaniklo = is_state('binary_sensor.pv_zaniklo_dla_logiki_eksportu', 'on') %}
 
           {% if now() < today_at("13:00") %}
-            {{ [states('var.przeniesionaenergia') | float(0), 0] | max | round(3) }}
+            {{ [(states('var.przeniesionaenergia') | float(0)) - (states('sensor.export_rano_pokryty_przeniesieniem') | float(0)), 0] | max | round(3) }}
           {% elif not pv_zaniklo %}
             {{ [pojemnosc, 0] | max | round(3) }}
           {% else %}
@@ -259,6 +259,73 @@ template:
           pv_zaniklo_dla_logiki_eksportu: >
             {{ is_state('binary_sensor.pv_zaniklo_dla_logiki_eksportu', 'on') }}
 
+  - sensor:
+    - name: EMS1 PV prognoza do teraz
+      unique_id: ems1_pv_prognoza_do_teraz
+      unit_of_measurement: kWh
+      state: |-
+        {% set ns = namespace(e=0.0) %}
+        {% for item in state_attr('sensor.solcast_pv_forecast_prognoza_na_dzisiaj','detailedForecast') or [] %}
+          {% set start = as_timestamp(item.get('period_start',item.get('datetime')),none) %}
+          {% if start is not none and start >= as_timestamp(today_at('00:00')) %}
+            {% set fraction = [[(as_timestamp(now()) - start) / 1800,0]|max,1]|min %}
+            {% set ns.e = ns.e + (item.get('pv_estimate',item.get('pv_forecast',0))|float(0)) * 0.5 * fraction %}
+          {% endif %}
+        {% endfor %}{{ ns.e|round(4) }}
+      attributes:
+        godzina_kwh: |-
+          {% set ns = namespace(e=0.0) %}
+          {% set h = as_timestamp(now().replace(minute=0,second=0,microsecond=0)) %}
+          {% for item in state_attr('sensor.solcast_pv_forecast_prognoza_na_dzisiaj','detailedForecast') or [] %}
+           {% set start = as_timestamp(item.get('period_start',item.get('datetime')),none) %}
+           {% if start is not none %}
+            {% set overlap = [([as_timestamp(now()),start+1800]|min) - ([h,start]|max),0]|max %}
+            {% set ns.e = ns.e + (item.get('pv_estimate',item.get('pv_forecast',0))|float(0)) * overlap/3600 %}
+           {% endif %}
+          {% endfor %}{{ ns.e|round(4) }}
+      availability: '{{ (state_attr(''sensor.solcast_pv_forecast_prognoza_na_dzisiaj'',''detailedForecast'') or []) | length
+        > 0 }}'
+    - name: EMS1 PV prognoza skorygowana dzis
+      unique_id: ems1_pv_prognoza_skorygowana_dzis
+      unit_of_measurement: kWh
+      state: '{{ ((states(''sensor.ems1_solaredge_produkcja_dzienna'')|float(0)) + (states(''sensor.solcast_pv_forecast_pozostala_prognoza_na_dzis'')|float(0))
+        * (states(''sensor.ems1_pv_korekta_godzinowa'')|float(0.5)))|round(3) }}'
+      attributes:
+        produkcja_rzeczywista_kwh: '{{ states(''sensor.ems1_solaredge_produkcja_dzienna'') }}'
+        pozostala_prognoza_kwh: '{{ ((states(''sensor.solcast_pv_forecast_pozostala_prognoza_na_dzis'')|float(0)) * (states(''sensor.ems1_pv_korekta_godzinowa'')|float(0.5)))|round(3)
+          }}'
+  - trigger:
+    - platform: time_pattern
+      minutes: /5
+      seconds: '20'
+    - platform: homeassistant
+      event: start
+    sensor:
+    - name: EMS1 PV korekta godzinowa
+      unique_id: ems1_pv_korekta_godzinowa
+      state: |-
+        {% set fc = states('sensor.ems1_pv_prognoza_do_teraz')|float(0) %}
+        {% set hour_fc = state_attr('sensor.ems1_pv_prognoza_do_teraz','godzina_kwh')|float(0) %}
+        {% set day = states('sensor.ems1_solaredge_produkcja_dzienna') %}
+        {% set hour = states('sensor.ems1_solaredge_produkcja_godzinowa') %}
+        {% set same_day = this.attributes.get('day','') == now().date()|string %}
+        {% set old = this.state|float(1) if same_day else 1 %}
+        {% if now().hour < 6 %}
+          1
+        {% elif not is_number(states('sensor.ems1_pv_prognoza_do_teraz')) or not is_number(day) or not is_number(hour) or not is_number(states('sensor.solaredge_ac_energy_kwh')) %}
+          0.5
+        {% elif fc < 0.3 %}
+          1
+        {% else %}
+          {% set daily = day|float / fc %}
+          {% set raw = (0.5*daily + 0.5*(hour|float/hour_fc)) if hour_fc >= 0.1 and now().minute >= 10 else daily %}
+          {% set bounded = [[raw,0.2]|max,1.5]|min %}
+          {{ (0.5*old + 0.5*bounded)|round(4) }}
+        {% endif %}
+      attributes:
+        day: '{{ now().date()|string }}'
+        metoda: 50% wykonanie dnia + 50% wykonanie godziny; EMA 0.5; zakres 0.2–1.5
+
 automation:
   - id: bilans_exportu_kopiuj_przeniesionaenergia_start_dnia
     alias: "Bilans eksportu: kopiuj przeniesionaenergia na start dnia"
@@ -327,3 +394,39 @@ automation:
         data:
           entity_id: var.przeniesionaenergia
           value: "{{ nowa_przeniesionaenergia }}"
+
+  - id: ems1_solaredge_export_limit_guard
+    alias: 'EMS1: STOP eksport przy limicie SolarEdge 110 procent'
+    mode: restart
+    trigger:
+    - platform: state
+      entity_id:
+      - sensor.aktualny_limit_dzienny
+      - sensor.solaredge_ac_energy_kwh
+      - input_boolean.battery_discharge_to_grid
+      - input_boolean.pv_discharge_to_grid
+    - platform: time_pattern
+      seconds: /10
+    condition:
+    - condition: template
+      value_template: '{{ not is_number(states(''sensor.solaredge_ac_energy_kwh''))
+        or not is_number(states(''sensor.aktualny_limit_dzienny'')) or states(''sensor.aktualny_limit_dzienny'')|float(0)
+        <= 0.03 }}'
+    action:
+    - service: input_boolean.turn_off
+      target:
+        entity_id:
+        - input_boolean.battery_discharge_to_grid
+        - input_boolean.pv_discharge_to_grid
+
+utility_meter:
+  ems1_solaredge_produkcja_dzienna:
+    source: sensor.solaredge_ac_energy_kwh
+    cycle: daily
+    periodically_resetting: false
+    always_available: false
+  ems1_solaredge_produkcja_godzinowa:
+    source: sensor.solaredge_ac_energy_kwh
+    cycle: hourly
+    periodically_resetting: false
+    always_available: false

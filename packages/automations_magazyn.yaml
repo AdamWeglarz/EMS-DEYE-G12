@@ -46,6 +46,8 @@ automation:
     desired_mode: >
       {% if soc_recovery %}
         soc_recovery
+      {% elif (is_state('input_boolean.pv_discharge_to_grid','on') or is_state('input_boolean.battery_discharge_to_grid','on')) and (not is_number(states('sensor.solaredge_ac_energy_kwh')) or not is_number(states('sensor.aktualny_limit_dzienny')) or states('sensor.aktualny_limit_dzienny')|float(0) <= 0.03) %}
+        {{ 'charge_from_grid' if is_state('input_boolean.battery_charge_from_grid','on') else 'off' }}
       {% elif trigger_entity == 'input_boolean.pv_discharge_to_grid' and trigger.to_state is not none and trigger.to_state.state == 'on' %}
         pv_export
       {% elif trigger_entity == 'input_boolean.battery_discharge_to_grid' and trigger.to_state is not none and trigger.to_state.state == 'on' %}
@@ -1175,7 +1177,7 @@ automation:
           {% if afternoon_precheck_cap_u > max_ene_u %}{% set afternoon_precheck_cap_u = max_ene_u %}{% endif %}
 
           {# ===== PV dzienna ===== #}
-          {% set pv_today_kwh = states('sensor.solcast_pv_forecast_prognoza_na_dzisiaj') | float(0) %}
+          {% set pv_today_kwh = states('sensor.ems1_pv_prognoza_skorygowana_dzis') | float(0) %}
           {% if pv_today_kwh == 0 %}
             {% set pv_today_kwh = (
               state_attr('sensor.solcast_pv_forecast_prognoza_na_dzisiaj', 'forecast_today')
@@ -1192,7 +1194,7 @@ automation:
           {% for item in forecast_data %}
             {% set ts = as_local(as_datetime(item.period_start or item.datetime)) %}
             {% if ts.date() == dzis %}
-              {% set pv_it = (item.get('pv_estimate') or item.get('pv_forecast') or 0) | float / 2 %}
+              {% set pv_it = (item.get('pv_estimate') or item.get('pv_forecast') or 0) | float / 2 * (states('sensor.ems1_pv_korekta_godzinowa') | float(0.5)) %}
               {% set s_it = ts.hour * 2 + (ts.minute // 30) %}
               {% if pv_it > 0.1 and s_it > nsE.last %}{% set nsE.last = s_it %}{% endif %}
             {% endif %}
@@ -1246,7 +1248,7 @@ automation:
             {% for item in forecast_data %}
               {% set ts = as_local(as_datetime(item.period_start or item.datetime)) %}
               {% if ts.date() == dzis and ts.hour == h and ts.minute == m %}
-                {% set pv_s.v = (item.get('pv_estimate') or item.get('pv_forecast') or 0) | float / 2 %}
+                {% set pv_s.v = (item.get('pv_estimate') or item.get('pv_forecast') or 0) | float / 2 * (states('sensor.ems1_pv_korekta_godzinowa') | float(0.5)) %}
               {% endif %}
             {% endfor %}
 
@@ -1331,7 +1333,7 @@ automation:
             {% for item in forecast_data %}
               {% set ts = as_local(as_datetime(item.period_start or item.datetime)) %}
               {% if ts.date() == dzis and ts.hour == h and ts.minute == m %}
-                {% set pv_s.v = (item.get('pv_estimate') or item.get('pv_forecast') or 0) | float / 2 %}
+                {% set pv_s.v = (item.get('pv_estimate') or item.get('pv_forecast') or 0) | float / 2 * (states('sensor.ems1_pv_korekta_godzinowa') | float(0.5)) %}
               {% endif %}
             {% endfor %}
 
@@ -2051,7 +2053,7 @@ automation:
           {% set pv_30m_fc = states('sensor.solcast_pv_forecast_moc_w_30_minut') | float(0) %}
           {% set k_raw = (pv_5m / pv_30m_fc) if pv_30m_fc > 0 else 1.0 %}
           {% set k = (k_raw if pv_5m < pv_30m_fc else 1.0) %}
-          {% set k = [[k, 0.2] | max, 1.0] | min %}
+          {% set k = states('sensor.ems1_pv_korekta_godzinowa') | float(0.5) %}
 
           {% set solcast_pozostalo_org = states('sensor.solcast_pv_forecast_pozostala_prognoza_na_dzis') | float(0) %}
           {% set solcast_pozostalo = solcast_pozostalo_org * k %}

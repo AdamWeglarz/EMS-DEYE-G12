@@ -706,3 +706,34 @@ w bieżącym miesiącu. Sumuje dzienne odliczenia `used` z archiwum rozliczeń.
 ### 2026-09-12 — Średnie ceny sprzedaży
 
 Dodano średnie ważone eksportem dla dnia, tygodnia od poniedziałku, miesiąca i całego archiwum od 1.09.2026. Wartość sprzedaży RCE scaled dzielona jest przez eksport z dostępną ceną, bez ponownego mnożnika. Brak eksportu daje brak ceny; brakujące ceny są raportowane i wyłączone z mianownika. Nowe zmienne `var.rachunki_cena_sprzedazy_{dzis,tydzien,miesiac,lifetime}` i zakładka Sprzedaż pokazują ceny dzienne, trend 7 dni, wolumen oraz średnie tygodniowe i miesięczne. Lifetime zachowuje pełne archiwum, wykresy mają ograniczony zakres.
+
+
+## 2026-12-18 — EMS1: rzeczywista produkcja SolarEdge i korekta godzinowa
+
+Budżet PV wynosi 110% produkcji dobowej z licznika Modbus
+`sensor.solaredge_ac_energy_kwh`, pomniejszone o eksport przypisany PV.
+Dwa natywne utility_meter (dobowy i godzinowy) zachowują stan przez restart.
+Energia przeniesiona zachowuje osobny budżet; wykorzystana część jest odejmowana
+od porannego limitu magazynu, aby nie doliczać jej drugi raz.
+Istniejące ograniczenia SOC i faz dnia pozostają dodatkowymi ograniczeniami.
+
+`sensor.ems1_pv_korekta_godzinowa` porównuje rzeczywistą energię z prognozą
+Solcast dla identycznego przedziału. Łączy wykonanie dnia i bieżącej godziny
+po 50%, wygładza EMA 0.5 co 5 minut i ogranicza współczynnik do 0.2–1.5.
+Godzina jest używana po 10 minutach i co najmniej 0.1 kWh prognozy;
+przed 0.3 kWh prognozy dnia współczynnik wynosi 1. Przed 06:00 także wynosi 1:
+planer 02:00 i nocny booking 22/23 korzystają wtedy z tej samej, niekorygowanej
+prognozy dla nadchodzącego dnia. Współczynnik nie przenosi się na jutro.
+Brak danych pomiarowych/prognozy w dzień daje ostrożny współczynnik 0.5.
+Prognoza całego dnia to wykonanie do teraz plus skorygowana pozostała prognoza;
+przyszłe sloty w planowaniu ładowania i eksportu dostają tę samą korektę.
+
+Wspólny sterownik profilu falownika blokuje eksport po wyczerpaniu limitu
+lub utracie źródła. Strażnik czyści oba przełączniki eksportu; domykacz godziny
+ma dodatkowo limit energii. Bufor STOP wynosi 0.03 kWh. Jest to limit sterowania
+programowego, z opóźnieniem pomiaru/reakcji falownika, a nie licznikowy limit
+sprzętowy. Nie wywołujemy fizycznego eksportu w celu testu.
+
+Przy pierwszym uruchomieniu liczniki skalibrowano na podstawie historii
+SolarEdge od północy/początku godziny. Po utracie historii nie należy zaliczać
+brakującej produkcji jako dostępnego budżetu; licznik zaniżony jest bezpieczny.
